@@ -216,6 +216,13 @@ function importRepertoire(evt: Event) {
 
 .board-wrapper {
   width: min(500px, 90vw);
+  flex-shrink: 0;
+}
+
+.board-wrapper :deep(.main-wrap) {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
 }
 
 .side-panel {
