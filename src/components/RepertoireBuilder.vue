@@ -4,6 +4,7 @@ import { TheChessboard, type BoardApi, type MoveEvent } from 'vue3-chessboard';
 import { useRepertoireStore } from '../stores/repertoire';
 import type { RepertoireNode, Side } from '../types/repertoire';
 import MoveHistoryPanel from './MoveHistoryPanel.vue';
+import RepertoireTree from './RepertoireTree.vue';
 
 const store = useRepertoireStore();
 
@@ -46,6 +47,11 @@ function handleMove(event: MoveEvent) {
 
 function jumpTo(index: number) {
   path.value = path.value.slice(0, index + 1);
+  resetBoardToPath();
+}
+
+function selectPath(newPath: RepertoireNode[]) {
+  path.value = newPath;
   resetBoardToPath();
 }
 
@@ -137,6 +143,12 @@ function importRepertoire(evt: Event) {
       </div>
 
       <div class="side-panel">
+        <RepertoireTree
+          :root="store.rootOf(side)"
+          :current-path="path"
+          @select="selectPath"
+        />
+
         <MoveHistoryPanel :path="path" @jump="jumpTo" />
 
         <div class="actions">
@@ -219,6 +231,9 @@ function importRepertoire(evt: Event) {
   flex-shrink: 0;
 }
 
+/* A lib do tabuleiro tem uma regra (@media orientation: landscape) que
+   dimensiona o tabuleiro com base em 90vh, ignorando a largura do
+   container. Sobrescrevemos aqui para ele respeitar nosso layout. */
 .board-wrapper :deep(.main-wrap) {
   width: 100% !important;
   max-width: 100% !important;
